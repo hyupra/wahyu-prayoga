@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { projects, type ProjectCategory } from "@/lib/data";
 
-const categories = ["All", "Web", "Mobile", "Design"] as unknown as ProjectCategory[];
+const categories: ProjectCategory[] = [
+    "All",
+    ...Array.from(new Set(projects.map((p) => p.category))),
+];
 
 const containerVariants = {
     hidden: {},
@@ -36,7 +40,7 @@ export default function Projects() {
                     className="text-sm font-medium tracking-widest uppercase mb-4"
                     style={{ color: "var(--accent)" }}
                 >
-                    02 — Projects
+                    03 — Projects
                 </motion.p>
 
                 <motion.h2
@@ -101,19 +105,29 @@ export default function Projects() {
                                 className="glass glass-hover rounded-2xl overflow-hidden group"
                                 style={{ cursor: "none" }}
                             >
-                                {/* Card Top — Gradient Banner */}
+                                {/* Card Top — Cover Image or Gradient Banner */}
                                 <div
                                     className={`h-40 bg-gradient-to-br ${project.color} relative overflow-hidden`}
                                 >
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <motion.span
-                                            className="text-5xl font-black opacity-20 text-white"
-                                            animate={{ scale: [1, 1.05, 1] }}
-                                            transition={{ duration: 4, repeat: Infinity }}
-                                        >
-                                            {project.title[0]}
-                                        </motion.span>
-                                    </div>
+                                    {"cover" in project && project.cover ? (
+                                        <Image
+                                            src={project.cover}
+                                            alt={`${project.title} preview`}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                            className="object-cover object-top opacity-90"
+                                        />
+                                    ) : (
+                                        <div className="absolute inset-0 flex items-center justify-center">
+                                            <motion.span
+                                                className="text-5xl font-black opacity-20 text-white"
+                                                animate={{ scale: [1, 1.05, 1] }}
+                                                transition={{ duration: 4, repeat: Infinity }}
+                                            >
+                                                {project.title[0]}
+                                            </motion.span>
+                                        </div>
+                                    )}
                                     {/* Category badge */}
                                     <span
                                         className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-xs font-medium text-white"
@@ -148,29 +162,45 @@ export default function Projects() {
 
                                     {/* Links */}
                                     <div className="flex gap-3">
-                                        <a
-                                            href={project.live}
-                                            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
-                                            style={{
-                                                background: "rgba(99,102,241,0.12)",
-                                                color: "#a78bfa",
-                                                cursor: "none",
-                                            }}
-                                        >
-                                            <ExternalLink size={12} /> Live
-                                        </a>
-                                        <a
-                                            href={project.github}
-                                            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
-                                            style={{
-                                                background: "var(--bg-card)",
-                                                color: "var(--text-secondary)",
-                                                border: "1px solid var(--border)",
-                                                cursor: "none",
-                                            }}
-                                        >
-                                            <Github size={12} /> GitHub
-                                        </a>
+                                        {"caseStudy" in project && project.caseStudy ? (
+                                            <a
+                                                href={project.caseStudy}
+                                                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+                                                style={{
+                                                    background: "rgba(99,102,241,0.12)",
+                                                    color: "#a78bfa",
+                                                    cursor: "none",
+                                                }}
+                                            >
+                                                <ExternalLink size={12} /> Case Study
+                                            </a>
+                                        ) : (
+                                            <>
+                                                <a
+                                                    href={project.live}
+                                                    className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+                                                    style={{
+                                                        background: "rgba(99,102,241,0.12)",
+                                                        color: "#a78bfa",
+                                                        cursor: "none",
+                                                    }}
+                                                >
+                                                    <ExternalLink size={12} /> Live
+                                                </a>
+                                                <a
+                                                    href={project.github}
+                                                    className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors"
+                                                    style={{
+                                                        background: "var(--bg-card)",
+                                                        color: "var(--text-secondary)",
+                                                        border: "1px solid var(--border)",
+                                                        cursor: "none",
+                                                    }}
+                                                >
+                                                    <Github size={12} /> GitHub
+                                                </a>
+                                            </>
+                                        )}
                                     </div>
                                 </div>
                             </motion.article>

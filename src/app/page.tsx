@@ -5,8 +5,9 @@ import Navbar from "@/components/ui/Navbar";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
+import Projects from "@/components/sections/Projects";
+import Achievements from "@/components/sections/Achievements";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 
@@ -25,8 +26,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
-        <Projects />
         <Experience />
+        <Projects />
+        <Achievements />
         <Contact />
       </main>
 

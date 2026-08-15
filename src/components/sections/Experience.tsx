@@ -24,7 +24,7 @@ export default function Experience() {
                     className="text-sm font-medium tracking-widest uppercase mb-4"
                     style={{ color: "var(--accent)" }}
                 >
-                    03 — Experience
+                    02 — Experience
                 </motion.p>
 
                 <motion.h2
@@ -41,7 +41,7 @@ export default function Experience() {
                     {/* Animated vertical line */}
                     <div
                         className="absolute left-5 top-0 bottom-0 w-px"
-                        style={{ background: "rgba(255,255,255,0.06)" }}
+                        style={{ background: "rgba(255,255,255,0.18)" }}
                     />
                     <motion.div
                         className="absolute left-5 top-0 w-px origin-top"
@@ -101,9 +101,21 @@ export default function Experience() {
                                         {exp.period}
                                     </span>
                                 </div>
-                                <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                                    {exp.description}
-                                </p>
+                                <ul className="space-y-2">
+                                    {exp.bullets.map((bullet, bi) => (
+                                        <li
+                                            key={bi}
+                                            className="text-sm leading-relaxed pl-4 relative"
+                                            style={{ color: "var(--text-secondary)" }}
+                                        >
+                                            <span
+                                                className="absolute left-0 top-[0.6em] w-1.5 h-1.5 rounded-full"
+                                                style={{ background: "var(--accent)" }}
+                                            />
+                                            {bullet}
+                                        </li>
+                                    ))}
+                                </ul>
                             </motion.div>
                         ))}
                     </div>

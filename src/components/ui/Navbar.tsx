@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
+import { personal } from "@/lib/data";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
     { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#projects" },
+    { label: "Achievements", href: "#achievements" },
     { label: "Contact", href: "#contact" },
 ];
 
@@ -33,7 +35,7 @@ export default function Navbar() {
                     background: scrolled
                         ? "rgba(10,10,15,0.85)"
                         : "transparent",
-                    borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
+                    borderBottom: scrolled ? "1px solid rgba(255,255,255,0.14)" : "none",
                     backdropFilter: scrolled ? "blur(20px)" : "none",
                     transition: "background 0.4s, border 0.4s, backdrop-filter 0.4s",
                 }}
@@ -62,6 +64,20 @@ export default function Navbar() {
                             />
                         </motion.a>
                     ))}
+                    <motion.a
+                        href={personal.resumeUrl}
+                        download
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 2.4 + navLinks.length * 0.08 }}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium glass glass-hover"
+                        style={{ cursor: "none" }}
+                    >
+                        <Download size={14} />
+                        Download CV
+                    </motion.a>
                     <ThemeToggle />
                 </nav>
 
@@ -91,7 +107,7 @@ export default function Navbar() {
                             className="fixed inset-y-0 right-0 w-72 z-[9989] flex flex-col justify-center px-10 gap-8"
                             style={{
                                 background: "rgba(10,10,15,0.97)",
-                                borderLeft: "1px solid rgba(255,255,255,0.06)",
+                                borderLeft: "1px solid rgba(255,255,255,0.14)",
                                 backdropFilter: "blur(30px)",
                             }}
                         >
@@ -109,6 +125,19 @@ export default function Navbar() {
                                     {link.label}
                                 </motion.a>
                             ))}
+                            <motion.a
+                                href={personal.resumeUrl}
+                                download
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: navLinks.length * 0.08 }}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex items-center gap-2 text-2xl font-semibold"
+                                style={{ color: "var(--accent-2)", cursor: "none" }}
+                            >
+                                <Download size={20} />
+                                Download CV
+                            </motion.a>
                         </motion.div>
                     )
                 }

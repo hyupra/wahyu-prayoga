@@ -15,13 +15,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Wahyu Prayoga",
+  title: "Wahyu Prayoga — IT Application Operations",
   description:
-    "Personal portfolio — a full-stack developer specializing in React, Next.js, and Node.js. Building beautiful, performant digital experiences.",
-  keywords: ["developer", "portfolio", "React", "Next.js", "full-stack", "frontend"],
+    "Personal portfolio of Wahyu Prayoga, an IT Application Operations professional specializing in SQL Server Always On administration, SharePoint/ECM, Docker Swarm, and DC–DRC disaster recovery.",
+  keywords: [
+    "IT Application Operations",
+    "SQL Server",
+    "Always On Availability Group",
+    "SharePoint",
+    "Docker Swarm",
+    "disaster recovery",
+    "portfolio",
+  ],
   openGraph: {
-    title: "Wahyu Prayoga— Full-Stack Developer",
-    description: "Building digital experiences with React, Next.js & Framer Motion.",
+    title: "Wahyu Prayoga — IT Application Operations",
+    description: "SQL Server, SharePoint/ECM, Docker Swarm & DC–DRC disaster recovery.",
     type: "website",
   },
 };

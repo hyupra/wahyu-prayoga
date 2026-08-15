@@ -102,7 +102,7 @@ export default function Hero() {
                     className="flex flex-wrap items-center justify-center gap-4"
                 >
                     <motion.a
-                        href="#projects"
+                        href="#experience"
                         whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(99,102,241,0.5)" }}
                         whileTap={{ scale: 0.97 }}
                         className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-white"
@@ -111,7 +111,7 @@ export default function Hero() {
                             cursor: "none",
                         }}
                     >
-                        View My Work
+                        View Experience
                         <ExternalLink size={16} />
                     </motion.a>
 
@@ -122,7 +122,7 @@ export default function Hero() {
                         className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold glass glass-hover"
                         style={{ cursor: "none" }}
                     >
-                        Get In Touch
+                        Let's Connect
                     </motion.a>
                 </motion.div>
             </div>

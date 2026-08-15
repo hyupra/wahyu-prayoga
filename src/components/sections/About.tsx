@@ -1,7 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+    Database,
+    Boxes,
+    FolderGit2,
+    Server,
+    ShieldCheck,
+    GitBranch,
+    Terminal,
+    Code2,
+    MapPin,
+    Mail,
+    Phone,
+} from "lucide-react";
 import { personal, skills } from "@/lib/data";
+
+const iconMap: Record<string, React.ElementType> = {
+    database: Database,
+    boxes: Boxes,
+    folder: FolderGit2,
+    server: Server,
+    shield: ShieldCheck,
+    "git-branch": GitBranch,
+    terminal: Terminal,
+    code: Code2,
+};
 
 const containerVariants = {
     hidden: {},
@@ -9,8 +33,8 @@ const containerVariants = {
 };
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
+    hidden: { opacity: 0, x: -20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 export default function About() {
@@ -38,22 +62,26 @@ export default function About() {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     >
                         <h2 className="section-heading mb-6">
-                            Passionate about{" "}
-                            <span className="gradient-text">Crafting</span>
+                            Keeping{" "}
+                            <span className="gradient-text">Production Systems</span>
                             <br />
-                            Digital Experiences
+                            Reliable & Available
                         </h2>
                         <p className="text-base leading-relaxed mb-6" style={{ color: "var(--text-secondary)" }}>
                             {personal.bio}
                         </p>
                         <div className="flex flex-wrap gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
                             <div className="flex items-center gap-2">
-                                <span style={{ color: "var(--accent)" }}>📍</span>
+                                <MapPin size={15} style={{ color: "var(--accent)" }} />
                                 {personal.location}
                             </div>
                             <div className="flex items-center gap-2">
-                                <span style={{ color: "var(--accent)" }}>✉️</span>
+                                <Mail size={15} style={{ color: "var(--accent)" }} />
                                 {personal.email}
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Phone size={15} style={{ color: "var(--accent)" }} />
+                                {personal.phone}
                             </div>
                         </div>
                     </motion.div>
@@ -68,33 +96,31 @@ export default function About() {
                         <h3 className="text-lg font-semibold mb-6" style={{ color: "var(--text-secondary)" }}>
                             Tech Stack & Skills
                         </h3>
-                        <div className="grid grid-cols-2 gap-3">
-                            {skills.map((skill) => (
-                                <motion.div
-                                    key={skill.name}
-                                    variants={itemVariants}
-                                    className="glass glass-hover rounded-xl p-4"
-                                >
-                                    <div className="flex items-center gap-3 mb-3">
-                                        <span className="text-xl">{skill.icon}</span>
+                        <div className="glass rounded-2xl overflow-hidden">
+                            {skills.map((skill, i) => {
+                                const Icon = iconMap[skill.icon] || Code2;
+                                return (
+                                    <motion.div
+                                        key={skill.name}
+                                        variants={itemVariants}
+                                        className="flex items-center gap-4 px-5 py-4 glass-hover"
+                                        style={{
+                                            borderBottom: i === skills.length - 1 ? "none" : "1px solid var(--border)",
+                                        }}
+                                    >
+                                        <div
+                                            className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+                                            style={{
+                                                background: "rgba(99,102,241,0.12)",
+                                                border: "1px solid rgba(99,102,241,0.25)",
+                                            }}
+                                        >
+                                            <Icon size={16} style={{ color: "var(--accent-2)" }} />
+                                        </div>
                                         <span className="text-sm font-medium">{skill.name}</span>
-                                    </div>
-                                    {/* Skill bar */}
-                                    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-                                        <motion.div
-                                            className="h-full rounded-full"
-                                            style={{ background: "linear-gradient(90deg, #6366f1, #a78bfa)" }}
-                                            initial={{ width: 0 }}
-                                            whileInView={{ width: `${skill.level}%` }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-                                        />
-                                    </div>
-                                    <div className="flex justify-end mt-1">
-                                        <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{skill.level}%</span>
-                                    </div>
-                                </motion.div>
-                            ))}
+                                    </motion.div>
+                                );
+                            })}
                         </div>
                     </motion.div>
                 </div>

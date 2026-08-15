@@ -10,6 +10,7 @@ import {
     Dribbble,
     CheckCircle,
     Mail,
+    Globe,
 } from "lucide-react";
 import { personal, socials } from "@/lib/data";
 
@@ -18,7 +19,8 @@ const iconMap: Record<string, React.ElementType> = {
     linkedin: Linkedin,
     twitter: Twitter,
     dribbble: Dribbble,
-    message: Mail
+    message: Mail,
+    globe: Globe,
 };
 
 export default function Contact() {
@@ -45,7 +47,7 @@ export default function Contact() {
                     className="text-sm font-medium tracking-widest uppercase mb-4"
                     style={{ color: "var(--accent)" }}
                 >
-                    04 — Contact
+                    05 — Contact
                 </motion.p>
 
                 <motion.h2
@@ -55,7 +57,7 @@ export default function Contact() {
                     transition={{ duration: 0.6 }}
                     className="section-heading mb-4"
                 >
-                    Let's <span className="gradient-text">Work Together</span>
+                    Let's <span className="gradient-text">Connect</span>
                 </motion.h2>
 
                 <motion.p
@@ -66,7 +68,7 @@ export default function Contact() {
                     className="text-lg mb-12"
                     style={{ color: "var(--text-secondary)" }}
                 >
-                    Have a project in mind? I'd love to hear about it.
+                    Open to new opportunities in IT operations, database administration, and infrastructure — feel free to reach out.
                 </motion.p>
 
                 <div className="grid md:grid-cols-2 gap-12">

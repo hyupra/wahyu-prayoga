@@ -101,8 +101,8 @@ export default function Projects() {
                                 variants={cardVariants}
                                 layout
                                 exit={{ opacity: 0, scale: 0.9 }}
-                                whileHover={{ scale: 1.03 }}
-                                className="glass glass-hover rounded-2xl overflow-hidden group"
+                                whileHover={{ y: -6, scale: 1.02 }}
+                                className="glass glass-hover rounded-2xl overflow-hidden group hover:shadow-[0_24px_60px_-20px_rgba(99,102,241,0.5)]"
                                 style={{ cursor: "none" }}
                             >
                                 {/* Card Top — Cover Image or Gradient Banner */}
@@ -115,7 +115,7 @@ export default function Projects() {
                                             alt={`${project.title} preview`}
                                             fill
                                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                            className="object-cover object-top opacity-90"
+                                            className="object-cover object-top opacity-90 transition-transform duration-700 ease-out group-hover:scale-110"
                                         />
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center">

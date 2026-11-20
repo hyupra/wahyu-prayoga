@@ -5,12 +5,15 @@ import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { ArrowDown, ExternalLink } from "lucide-react";
 import { personal } from "@/lib/data";
+import { introDelay } from "@/lib/intro";
+import FailoverDiagram from "@/components/ui/FailoverDiagram";
 
 export default function Hero() {
+    const d = introDelay();
     return (
         <section
             id="home"
-            className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6"
+            className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 pt-28 pb-28"
         >
             {/* Background radial gradient blobs */}
             <div
@@ -48,7 +51,7 @@ export default function Hero() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 2.4, duration: 0.6 }}
+                    transition={{ delay: d + 0.1, duration: 0.6 }}
                     className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 text-sm"
                     style={{
                         background: "rgba(99,102,241,0.12)",
@@ -64,7 +67,7 @@ export default function Hero() {
                 <motion.h1
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 2.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ delay: d + 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="section-heading mb-4"
                 >
                     Hi, I'm{" "}
@@ -87,7 +90,7 @@ export default function Hero() {
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 2.7, duration: 0.7 }}
+                    transition={{ delay: d + 0.4, duration: 0.7 }}
                     className="max-w-2xl mx-auto text-lg leading-relaxed mb-10"
                     style={{ color: "var(--text-secondary)" }}
                 >
@@ -98,7 +101,7 @@ export default function Hero() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 2.9, duration: 0.6 }}
+                    transition={{ delay: d + 0.6, duration: 0.6 }}
                     className="flex flex-wrap items-center justify-center gap-4"
                 >
                     <motion.a
@@ -125,13 +128,15 @@ export default function Hero() {
                         Let's Connect
                     </motion.a>
                 </motion.div>
+
+                <FailoverDiagram />
             </div>
 
             {/* Scroll indicator */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 3.2, duration: 0.6 }}
+                transition={{ delay: d + 0.9, duration: 0.6 }}
                 className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
                 style={{ color: "var(--text-secondary)" }}
             >

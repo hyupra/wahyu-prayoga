@@ -34,7 +34,7 @@ export default function ThemeToggle() {
             whileTap={{ scale: 0.9 }}
             className="relative w-10 h-10 rounded-full glass flex items-center justify-center overflow-hidden"
             aria-label="Toggle theme"
-            style={{ border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ border: "1px solid var(--toggle-border)" }}
         >
             <AnimatePresence mode="wait">
                 {isDark ? (
@@ -55,7 +55,7 @@ export default function ThemeToggle() {
                         exit={{ rotate: -90, opacity: 0 }}
                         transition={{ duration: 0.2 }}
                     >
-                        <Sun size={16} style={{ color: "#f59e0b" }} />
+                        <Sun size={16} style={{ color: "#d97706" }} />
                     </motion.div>
                 )}
             </AnimatePresence>

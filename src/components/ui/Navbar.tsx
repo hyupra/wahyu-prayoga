@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { personal } from "@/lib/data";
 import ThemeToggle from "./ThemeToggle";
+import { introDelay } from "@/lib/intro";
 
 const navLinks = [
     { label: "About", href: "#about" },
@@ -17,6 +18,8 @@ const navLinks = [
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const [active, setActive] = useState("");
+    const d = introDelay();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,25 +27,49 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
+    // Highlight the link of the section currently in view
+    useEffect(() => {
+        const els = navLinks
+            .map((l) => document.querySelector(l.href))
+            .filter((el): el is Element => !!el);
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((en) => {
+                    if (en.isIntersecting) setActive("#" + en.target.id);
+                });
+            },
+            { rootMargin: "-45% 0px -50% 0px" }
+        );
+        els.forEach((el) => io.observe(el));
+        const onTop = () => {
+            if (window.scrollY < 200) setActive("");
+        };
+        window.addEventListener("scroll", onTop, { passive: true });
+        return () => {
+            io.disconnect();
+            window.removeEventListener("scroll", onTop);
+        };
+    }, []);
+
     return (
         <>
             <motion.header
                 initial={{ y: -80, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 2.3, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.6, delay: d + 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className="fixed top-0 left-0 right-0 z-[9990] flex items-center justify-between px-6 md:px-10 py-4"
                 style={{
                     background: scrolled
-                        ? "rgba(10,10,15,0.85)"
+                        ? "var(--nav-bg)"
                         : "transparent",
-                    borderBottom: scrolled ? "1px solid rgba(255,255,255,0.14)" : "none",
+                    borderBottom: scrolled ? "1px solid var(--nav-border)" : "none",
                     backdropFilter: scrolled ? "blur(20px)" : "none",
                     transition: "background 0.4s, border 0.4s, backdrop-filter 0.4s",
                 }}
             >
                 {/* Logo */}
                 <a href="#" className="text-xl font-bold tracking-tight" style={{ cursor: "none" }}>
-                    <span className="gradient-text">WP</span>
+                    <span className="gradient-text nav-logo">WP</span>
                 </a>
 
                 {/* Desktop Nav */}
@@ -53,13 +80,14 @@ export default function Navbar() {
                             href={link.href}
                             initial={{ opacity: 0, y: -10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 2.4 + i * 0.08 }}
-                            className="text-sm font-medium transition-colors relative group"
-                            style={{ color: "var(--text-secondary)", cursor: "none" }}
+                            transition={{ delay: d + 0.2 + i * 0.08 }}
+                            className="nav-link text-sm font-medium transition-colors relative group"
+                            data-active={active === link.href}
+                            style={{ cursor: "none" }}
                         >
                             {link.label}
                             <span
-                                className="absolute -bottom-0.5 left-0 w-0 h-px group-hover:w-full transition-all duration-300"
+                                className={`absolute -bottom-0.5 left-0 h-px transition-all duration-300 ${active === link.href ? "w-full" : "w-0 group-hover:w-full"}`}
                                 style={{ background: "linear-gradient(90deg, #6366f1, #a78bfa)" }}
                             />
                         </motion.a>
@@ -69,7 +97,7 @@ export default function Navbar() {
                         download
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 2.4 + navLinks.length * 0.08 }}
+                        transition={{ delay: d + 0.2 + navLinks.length * 0.08 }}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.97 }}
                         className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium glass glass-hover"
@@ -106,8 +134,8 @@ export default function Navbar() {
                             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                             className="fixed inset-y-0 right-0 w-72 z-[9989] flex flex-col justify-center px-10 gap-8"
                             style={{
-                                background: "rgba(10,10,15,0.97)",
-                                borderLeft: "1px solid rgba(255,255,255,0.14)",
+                                background: "var(--nav-menu-bg)",
+                                borderLeft: "1px solid var(--nav-border)",
                                 backdropFilter: "blur(30px)",
                             }}
                         >
@@ -133,7 +161,7 @@ export default function Navbar() {
                                 transition={{ delay: navLinks.length * 0.08 }}
                                 onClick={() => setMenuOpen(false)}
                                 className="flex items-center gap-2 text-2xl font-semibold"
-                                style={{ color: "var(--accent-2)", cursor: "none" }}
+                                style={{ color: "var(--nav-accent)", cursor: "none" }}
                             >
                                 <Download size={20} />
                                 Download CV

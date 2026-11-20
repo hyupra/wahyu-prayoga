@@ -1,8 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/ui/Navbar";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 import ScrollProgress from "@/components/ui/ScrollProgress";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
@@ -17,10 +20,12 @@ const LoadingScreen = dynamic(() => import("@/components/ui/LoadingScreen"), { s
 
 export default function Home() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll />
       <LoadingScreen />
       <CustomCursor />
       <ScrollProgress />
+      <ScrollToTop />
       <Navbar />
 
       <main>
@@ -33,6 +38,6 @@ export default function Home() {
       </main>
 
       <Footer />
-    </>
+    </MotionConfig>
   );
 }

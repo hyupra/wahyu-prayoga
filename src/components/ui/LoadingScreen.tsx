@@ -2,12 +2,20 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { INTRO_KEY, INTRO_MS, introSeen } from "@/lib/intro";
 
 export default function LoadingScreen() {
-    const [visible, setVisible] = useState(true);
+    const [visible, setVisible] = useState(() => !introSeen());
 
     useEffect(() => {
-        const timer = setTimeout(() => setVisible(false), 2200);
+        const timer = setTimeout(() => {
+            try {
+                sessionStorage.setItem(INTRO_KEY, "1");
+            } catch {
+                /* ignore */
+            }
+            setVisible(false);
+        }, INTRO_MS);
         return () => clearTimeout(timer);
     }, []);
 
@@ -57,7 +65,7 @@ export default function LoadingScreen() {
                             style={{ background: "linear-gradient(90deg, #6366f1, #a78bfa)" }}
                             initial={{ width: "0%" }}
                             animate={{ width: "100%" }}
-                            transition={{ duration: 1.8, ease: [0.25, 0.1, 0.25, 1] }}
+                            transition={{ duration: INTRO_MS / 1000 - 0.2, ease: [0.25, 0.1, 0.25, 1] }}
                         />
                     </div>
 

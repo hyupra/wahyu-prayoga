@@ -6,17 +6,11 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 export default function CustomCursor() {
     const dotX = useMotionValue(0);
     const dotY = useMotionValue(0);
-    const ringX = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-    const ringY = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
-    const dotXRef = useRef(0);
-    const dotYRef = useRef(0);
-
     const ringXRaw = useMotionValue(0);
     const ringYRaw = useMotionValue(0);
-    const ringXSpring = useSpring(ringXRaw, { stiffness: 150, damping: 18 });
-    const ringYSpring = useSpring(ringYRaw, { stiffness: 150, damping: 18 });
-
-    const isHovering = useRef(false);
+    const ringX = useSpring(ringXRaw, { stiffness: 150, damping: 18 });
+    const ringY = useSpring(ringYRaw, { stiffness: 150, damping: 18 });
+    const ringRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const onMove = (e: MouseEvent) => {
@@ -26,38 +20,28 @@ export default function CustomCursor() {
             ringYRaw.set(e.clientY);
         };
 
-        const onEnterInteractive = () => { isHovering.current = true; };
-        const onLeaveInteractive = () => { isHovering.current = false; };
+        // Event delegation: also works for elements that mount later (cards, filters, ...)
+        const onOver = (e: MouseEvent) => {
+            const hit = (e.target as Element | null)?.closest?.(
+                "a, button, input, textarea, select, [data-magnetic], [data-cursor]"
+            );
+            ringRef.current?.classList.toggle("is-hover", !!hit);
+        };
 
         window.addEventListener("mousemove", onMove);
-
-        const interactives = document.querySelectorAll("a, button, [data-magnetic]");
-        interactives.forEach((el) => {
-            el.addEventListener("mouseenter", onEnterInteractive);
-            el.addEventListener("mouseleave", onLeaveInteractive);
-        });
-
+        window.addEventListener("mouseover", onOver);
         return () => {
             window.removeEventListener("mousemove", onMove);
-            interactives.forEach((el) => {
-                el.removeEventListener("mouseenter", onEnterInteractive);
-                el.removeEventListener("mouseleave", onLeaveInteractive);
-            });
+            window.removeEventListener("mouseover", onOver);
         };
     }, [dotX, dotY, ringXRaw, ringYRaw]);
 
     return (
         <>
             {/* Dot */}
-            <motion.div
-                className="cursor-dot"
-                style={{ x: dotX, y: dotY }}
-            />
+            <motion.div className="cursor-dot" style={{ x: dotX, y: dotY }} />
             {/* Ring */}
-            <motion.div
-                className="cursor-ring"
-                style={{ x: ringXSpring, y: ringYSpring }}
-            />
+            <motion.div ref={ringRef} className="cursor-ring" style={{ x: ringX, y: ringY }} />
         </>
     );
 }
